@@ -1,0 +1,135 @@
+Thread:
+1) Two threads share the same address space.
+ii) Context switching between 2 threads is less expensive than between processes.
+iii) The cost of communication between 2 threads is relatively low.
+
+
+Why Multithreading ?
+In a single threaded env. only q task can be performed.
+
+
+A thread is an independent sequential path of execution within a program.
+Many threads can run concurrently in a program.
+
+
+
+ Process
+	•	A process is an independent program with its own memory and resources.
+	•	Heavyweight — takes more time to create and switch.
+	•	One process can’t directly access another’s memory.
+
+ Thread
+	•	A thread is a lightweight unit of execution within a process.
+	•	Threads share the same memory space of the parent process.
+	•	Faster to create and switch; useful for multitasking inside a process.
+
+
+
+Main Thread :
+When a standalone application is run, a user thread is created automatically created to execute the main
+method of the application.
+
+
+Synchronization :
+i) Threads share the same memory space, i.e they can share resources.
+ii) However there are critical situations where it is desirable that only
+one thread at a time has access to a shred resource.
+
+
+Race Condition:
+It occurs when 2 or more threads simultaneously update the same value and as a consequence, leave the value in a inconsistent state.
+
+
+e.g Lst's say there are 2 threads trying to book a ticket a for the movies.
+If the first thread sees that one seat is empty snd trues booking it however at the some time another
+thead 2 trues booking it. It can lead to a race condition
+
+
+
+Rules of Synchronization
+i) A thread must acquire te object lock associated with a shared resource before it can enter a shared resource.
+ii) The runtime system ensures that no other thread can enter a shared resource if another thread already holds an object lock associated with it.
+iii) If a thread cannot immediately acquire the object lock it is blocked, i.e must wit for the ock to become available.
+
+
+
+
+Thread Safety:
+Its a tern used to describe the design of classes that ensure that the state of the object is always
+consistent, even when the state if the objects are used concurrently by multiple threads.
+e.g string buffer
+
+
+Volatile
+The **volatile** keyword in Java is used to indicate that a variable’s value may be changed by multiple threads,
+and should not be cached thread-locally.
+
+
+What volatile does:
+      •	Guarantees visibility: When one thread updates a volatile variable, the new value is immediately visible to other threads.
+      •	Does NOT guarantee atomicity: Operations like count++ are still not safe on a volatile variable.
+
+
+
+
+Without volatile, the running variable might be cached, and the thread might never see the updated value set by stopWorker().
+
+ When to use:
+
+Use volatile when:
+	•	You have a single writer, multiple readers.
+	•	You need to share a simple flag or state between threads.
+	•	You don’t need compound actions like incrementing (use AtomicInteger or synchronization for that).
+
+
+
+
+Java Thread lifecycle
+
+Java Thread Lifecycle States:
+	1.	NEW
+	    •	The thread is created but not yet started.
+
+    2.	RUNNABLE
+        •	After calling start(), the thread becomes ready to run.
+        •	It may actually be running or waiting to be scheduled by the OS.
+
+    3.	RUNNING (Not official state in Thread.State, but practical)
+        •	The thread is actively executing its run() method.
+        •	It’s part of the RUNNABLE state — JVM handles switching between ready and running.
+    4.	BLOCKED
+        •	Waiting to acquire a lock (e.g., synchronized block/method).
+        •	Another thread is holding the monitor lock.
+    5.	WAITING / TIMED_WAITING
+        •	WAITING: Waiting indefinitely for another thread (e.g., join(), wait()).
+        •	TIMED_WAITING: Waiting for a specific time (e.g., sleep(1000), join(500)).
+    6.	TERMINATED (DEAD)
+        •	The thread has finished executing or was stopped.
+        . Once a thead us terminated it can never be started again.
+        t.join(); // after this, thread is TERMINATED
+
+
+    NEW → RUNNABLE → RUNNING → (WAITING / BLOCKED / TIMED_WAITING) → RUNNABLE → TERMINATED
+
+
+
+Join:
+Great question! The **Thread.join()** method in Java is used to pause the current thread
+(usually the main thread) until another thread finishes execution.
+
+
+
+Deadlock
+A deadlock is a situation in multithreaded programming where two or more threads are waiting for each other to release resources,
+ and none of them can proceed — they’re stuck forever.
+
+⸻
+
+⚠️ Real-World Analogy
+
+Imagine two people trying to use each other’s pen and notebook.
+Person A holds the pen and waits for the notebook.
+Person B holds the notebook and waits for the pen.
+Neither can move forward — that’s a deadlock.
+
+
